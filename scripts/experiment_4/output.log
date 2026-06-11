@@ -1,0 +1,38 @@
+======================================================================
+EXPERIMENT 4: Concurrent Order Conflict - Optimistic Lock Test
+======================================================================
+  Test orders: ['597298829817026221', '597298829817026218', '597298829817026217', '597298829817026216', '597298829817026215']...
+
+  --- Testing Order 597298829817026221 ---
+    Cancel result: {'success': True, 'data': '订单已取消'}
+    Pay result: {'success': True, 'data': '订单支付成功'}
+    Final DB status: 2
+
+  --- Testing Order 597298829817026218 ---
+    Cancel result: {'success': True, 'data': '订单已取消'}
+    Pay result: {'success': True, 'data': '订单支付成功'}
+    Final DB status: 2
+
+  --- Testing Order 597298829817026217 ---
+    Cancel result: {'success': True, 'data': '订单已取消'}
+    Pay result: {'success': True, 'data': '订单支付成功'}
+    Final DB status: 4
+
+  --- Testing Order 597298829817026216 ---
+    Cancel result: {'success': True, 'data': '订单已取消'}
+    Pay result: {'success': True, 'data': '订单支付成功'}
+    Final DB status: 2
+
+  --- Testing Order 597298829817026215 ---
+    Cancel result: {'success': True, 'data': '订单已取消'}
+    Pay result: {'success': True, 'data': '订单支付成功'}
+    Final DB status: 4
+
+  --- High Concurrency Conflict Test (100 concurrent pairs) ---
+    Total operations: 100
+    cancel_success: 4 (4.0%)
+    cancel_fail: 46 (46.0%)
+    pay_success: 46 (46.0%)
+    pay_fail: 4 (4.0%)
+
+  Results saved to tests/data/experiment_4_results.json

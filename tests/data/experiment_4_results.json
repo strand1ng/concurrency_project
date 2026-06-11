@@ -1,0 +1,110 @@
+[
+  {
+    "order_id": "597322460727092025",
+    "cancel": {
+      "latency_ms": 34.48137501254678,
+      "data": {
+        "success": false,
+        "errorMsg": "订单状态已变更，取消失败（乐观锁冲突）"
+      }
+    },
+    "pay": {
+      "latency_ms": 35.37874994799495,
+      "data": {
+        "success": true,
+        "data": "订单支付成功"
+      }
+    },
+    "final_order_status": "1",
+    "final_pay_status": "2",
+    "final_version": "1"
+  },
+  {
+    "order_id": "597322460727092022",
+    "cancel": {
+      "latency_ms": 10.059542022645473,
+      "data": {
+        "success": true,
+        "data": "订单已取消"
+      }
+    },
+    "pay": {
+      "latency_ms": 10.485291946679354,
+      "data": {
+        "success": false,
+        "errorMsg": "订单状态已变更，支付确认失败（乐观锁冲突）"
+      }
+    },
+    "final_order_status": "4",
+    "final_pay_status": "1",
+    "final_version": "1"
+  },
+  {
+    "order_id": "597322460727092015",
+    "cancel": {
+      "latency_ms": 8.953750133514404,
+      "data": {
+        "success": true,
+        "data": "订单已取消"
+      }
+    },
+    "pay": {
+      "latency_ms": 9.42229200154543,
+      "data": {
+        "success": false,
+        "errorMsg": "订单状态已变更，支付确认失败（乐观锁冲突）"
+      }
+    },
+    "final_order_status": "4",
+    "final_pay_status": "1",
+    "final_version": "1"
+  },
+  {
+    "order_id": "597322460727092014",
+    "cancel": {
+      "latency_ms": 7.448624819517136,
+      "data": {
+        "success": true,
+        "data": "订单已取消"
+      }
+    },
+    "pay": {
+      "latency_ms": 8.32983385771513,
+      "data": {
+        "success": false,
+        "errorMsg": "订单状态已变更，支付确认失败（乐观锁冲突）"
+      }
+    },
+    "final_order_status": "4",
+    "final_pay_status": "1",
+    "final_version": "1"
+  },
+  {
+    "order_id": "597322460727092010",
+    "cancel": {
+      "latency_ms": 5016.428041737527,
+      "data": {
+        "success": false,
+        "errorMsg": "当前订单支付状态不允许取消"
+      }
+    },
+    "pay": {
+      "latency_ms": 8.13920795917511,
+      "data": {
+        "success": true,
+        "data": "订单支付成功"
+      }
+    },
+    "final_order_status": "1",
+    "final_pay_status": "2",
+    "final_version": "1"
+  },
+  {
+    "conflict_stress_test": {
+      "cancel_success": 0,
+      "cancel_fail": 50,
+      "pay_success": 1,
+      "pay_fail": 49
+    }
+  }
+]

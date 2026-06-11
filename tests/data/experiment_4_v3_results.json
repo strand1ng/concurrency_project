@@ -1,0 +1,66 @@
+[
+  {
+    "scenario": "用户下单未支付",
+    "state": "PENDING(1), UNPAID(1), v0"
+  },
+  {
+    "scenario": "用户支付成功",
+    "state": "PAID(2), PAID(3), v1",
+    "api": {
+      "success": true,
+      "data": "订单支付成功"
+    }
+  },
+  {
+    "scenario": "用户取消未支付订单",
+    "state": "CANCELED(3), UNPAID(1), v1",
+    "api": {
+      "success": true,
+      "data": "订单已取消"
+    }
+  },
+  {
+    "scenario": "用户取消已支付订单(需退款)",
+    "state": "CANCELED(3), REFUNDING(4), v1",
+    "api": {
+      "success": true,
+      "data": "订单已取消，退款处理中"
+    }
+  },
+  {
+    "scenario": "支付回调处理成功",
+    "state": "PAID(2), PAID(3), v1",
+    "api": {
+      "success": true,
+      "data": "订单支付成功"
+    }
+  },
+  {
+    "scenario": "并发冲突(Cancel+Pay)",
+    "state": "CANCELED(3), UNPAID(1), v1",
+    "cancel": {
+      "success": true,
+      "data": "订单已取消"
+    },
+    "pay": {
+      "success": true,
+      "data": "已触发自动退款流程"
+    }
+  },
+  {
+    "scenario": "重复取消拦截",
+    "state": "CANCELED(3), UNPAID(1), v0",
+    "api": {
+      "success": false,
+      "errorMsg": "订单已被取消，不可重复取消"
+    }
+  },
+  {
+    "scenario": "已完成订单不可取消",
+    "state": "COMPLETED(4), PAID(3), v0",
+    "api": {
+      "success": false,
+      "errorMsg": "已完成订单不可取消"
+    }
+  }
+]

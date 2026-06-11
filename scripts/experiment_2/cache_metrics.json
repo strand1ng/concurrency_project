@@ -1,0 +1,16 @@
+{
+    "success": true,
+    "data": {
+        "l1Hit": 202411,
+        "l1NullHit": 984,
+        "l1Miss": 54,
+        "l2Hit": 33,
+        "l2NullHit": 0,
+        "l2Miss": 1,
+        "breakdownAcquired": 0,
+        "breakdownFailed": 0,
+        "logicalRebuildSuccess": 0,
+        "logicalRebuildFailure": 0,
+        "evictions": 0
+    }
+}

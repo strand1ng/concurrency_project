@@ -1,0 +1,7 @@
+{
+  "follower_count": 100000,
+  "publish_rt_ms": 14.9,
+  "blog_id": "32",
+  "rt_is_o1": true,
+  "messages": "RT=14.9ms with 100000 followers"
+}

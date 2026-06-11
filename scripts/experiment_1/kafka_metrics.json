@@ -1,0 +1,36 @@
+{
+    "name": "kafka.producer.record.send.rate",
+    "description": "The average number of records sent per second.",
+    "measurements": [
+        {
+            "statistic": "VALUE",
+            "value": 0.03800691725894113
+        }
+    ],
+    "availableTags": [
+        {
+            "tag": "application",
+            "values": [
+                "SurLives"
+            ]
+        },
+        {
+            "tag": "spring.id",
+            "values": [
+                "kafkaProducerFactory.producer-1"
+            ]
+        },
+        {
+            "tag": "kafka.version",
+            "values": [
+                "3.1.2"
+            ]
+        },
+        {
+            "tag": "client.id",
+            "values": [
+                "producer-1"
+            ]
+        }
+    ]
+}

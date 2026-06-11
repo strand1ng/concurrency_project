@@ -1,0 +1,42 @@
+======================================================================
+EXPERIMENT 2: Multi-Level Cache Read Performance Test
+======================================================================
+  Pre-warming caches...
+
+  --- Test 2a: Hot Key (single blog ID) Read ---
+
+    Concurrency: 100
+      QPS: 19.5, Success: 100/100
+      Latency (ms): avg=155.3, p50=61.7, p95=125.6, p99=5035.7
+
+    Concurrency: 500
+      QPS: 702.8, Success: 500/500
+      Latency (ms): avg=38.0, p50=31.5, p95=81.9, p99=99.5
+
+    Concurrency: 1000
+      QPS: 534.1, Success: 1000/1000
+      Latency (ms): avg=45.0, p50=31.4, p95=120.0, p99=218.9
+
+    Concurrency: 5000
+      QPS: 647.3, Success: 5000/5000
+      Latency (ms): avg=300.4, p50=148.5, p95=1688.0, p99=1895.8
+
+    Concurrency: 10000
+      QPS: 684.1, Success: 10000/10000
+      Latency (ms): avg=380.8, p50=318.8, p95=1056.7, p99=1289.7
+
+  --- Test 2b: Mixed Hot/Cold Keys (Bloom Filter Test) ---
+    Hot keys (4500): avg_lat=277.8ms, success=4500
+    Cold keys (500): avg_lat=261.9ms if latencies_cold else 0, success=500
+    Bloom filter prevented 500 DB penetrations out of 500 cold key requests
+
+  --- Test 2c: GC Pressure Under Sustained Load ---
+  Starting sustained load (30 seconds)...
+    Sustained load completed: 23600 requests in 30s, QPS=786.7
+    Latency (ms): avg=99.9, p99=414.8
+    GC samples collected: 25
+    Last GC stats:
+S0C         S1C         S0U         S1U          EC           EU           OC           OU          MC         MU       CCSC      CCSU     YGC     YGCT     FGC    FGCT     CGC    CGCT       GCT   
+        0.0      4096.0         0.0      2146.4     217088.0          0.0     126976.0      97299.0   101760.0   100847.2   13248.0   12788.6   1041    10.726     0     0.000   106     2.182    12.909
+
+  Results saved to tests/data/experiment_2_results.json

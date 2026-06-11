@@ -1,0 +1,38 @@
+======================================================================
+EXPERIMENT 4: Concurrent Order Conflict - Optimistic Lock Test
+======================================================================
+  Test orders: ['597322460727092025', '597322460727092022', '597322460727092015', '597322460727092014', '597322460727092010']...
+
+  --- Testing Order 597322460727092025 ---
+    Cancel result: {'success': False, 'errorMsg': '订单状态已变更，取消失败（乐观锁冲突）'}
+    Pay result: {'success': True, 'data': '订单支付成功'}
+    Final DB: order_status=1, pay_status=2, version=1
+
+  --- Testing Order 597322460727092022 ---
+    Cancel result: {'success': True, 'data': '订单已取消'}
+    Pay result: {'success': False, 'errorMsg': '订单状态已变更，支付确认失败（乐观锁冲突）'}
+    Final DB: order_status=4, pay_status=1, version=1
+
+  --- Testing Order 597322460727092015 ---
+    Cancel result: {'success': True, 'data': '订单已取消'}
+    Pay result: {'success': False, 'errorMsg': '订单状态已变更，支付确认失败（乐观锁冲突）'}
+    Final DB: order_status=4, pay_status=1, version=1
+
+  --- Testing Order 597322460727092014 ---
+    Cancel result: {'success': True, 'data': '订单已取消'}
+    Pay result: {'success': False, 'errorMsg': '订单状态已变更，支付确认失败（乐观锁冲突）'}
+    Final DB: order_status=4, pay_status=1, version=1
+
+  --- Testing Order 597322460727092010 ---
+    Cancel result: {'success': False, 'errorMsg': '当前订单支付状态不允许取消'}
+    Pay result: {'success': True, 'data': '订单支付成功'}
+    Final DB: order_status=1, pay_status=2, version=1
+
+  --- High Concurrency Conflict Test (100 concurrent pairs) ---
+    Total operations: 100
+    cancel_success: 0 (0.0%)
+    cancel_fail: 50 (50.0%)
+    pay_success: 1 (1.0%)
+    pay_fail: 49 (49.0%)
+
+  Results saved to tests/data/experiment_4_results.json

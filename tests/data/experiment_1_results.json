@@ -1,0 +1,110 @@
+{
+  "100": {
+    "concurrency": 100,
+    "successes": 100,
+    "failures": 0,
+    "qps": 394.5,
+    "p50": 164.2,
+    "p95": 200.0,
+    "p99": 222.6,
+    "avg": 156.2,
+    "min": 94.5,
+    "max": 222.6,
+    "error_types": {},
+    "elapsed_sec": 0.25,
+    "consistency": {
+      "redis_remaining_stock": 900,
+      "db_stock": 900,
+      "db_order_count": 100,
+      "expected_consumed": 100,
+      "orders_created": 100,
+      "matches": true
+    }
+  },
+  "200": {
+    "concurrency": 200,
+    "successes": 200,
+    "failures": 0,
+    "qps": 1038.8,
+    "p50": 26.8,
+    "p95": 42.6,
+    "p99": 52.3,
+    "avg": 27.1,
+    "min": 8.8,
+    "max": 55.3,
+    "error_types": {},
+    "elapsed_sec": 0.19,
+    "consistency": {
+      "redis_remaining_stock": 800,
+      "db_stock": 800,
+      "db_order_count": 200,
+      "expected_consumed": 200,
+      "orders_created": 200,
+      "matches": true
+    }
+  },
+  "400": {
+    "concurrency": 400,
+    "successes": 400,
+    "failures": 0,
+    "qps": 1117.5,
+    "p50": 19.2,
+    "p95": 29.1,
+    "p99": 34.5,
+    "avg": 19.6,
+    "min": 7.7,
+    "max": 38.8,
+    "error_types": {},
+    "elapsed_sec": 0.36,
+    "consistency": {
+      "redis_remaining_stock": 600,
+      "db_stock": 800,
+      "db_order_count": 200,
+      "expected_consumed": 400,
+      "orders_created": 200,
+      "matches": false
+    }
+  },
+  "1000": {
+    "concurrency": 1000,
+    "successes": 1000,
+    "failures": 0,
+    "qps": 1150.2,
+    "p50": 16.7,
+    "p95": 26.6,
+    "p99": 30.9,
+    "avg": 17.2,
+    "min": 6.4,
+    "max": 36.4,
+    "error_types": {},
+    "elapsed_sec": 0.87,
+    "consistency": {
+      "redis_remaining_stock": 0,
+      "db_stock": 750,
+      "db_order_count": 250,
+      "expected_consumed": 1000,
+      "orders_created": 250,
+      "matches": false
+    }
+  },
+  "full_drain": {
+    "total_requests": 1500,
+    "successful_orders": 1000,
+    "elapsed_sec": 1.23,
+    "qps": 1217.1,
+    "latency": {
+      "p50": 17.9,
+      "p95": 58.6,
+      "p99": 81.8,
+      "avg": 23.8,
+      "min": 5.7,
+      "max": 139.9
+    },
+    "redis_stock_final": 0,
+    "db_stock_final": 0,
+    "db_order_count_final": 1000,
+    "redis_db_stock_match": true,
+    "absolute_consistency": true,
+    "kafka_consumer_lag": "         consumer-seckill-group-3-23b23493-da26-4671-8347-4f846f597004 /192.168.107.1  consumer-seckill-group-3\nseckill-group   seckill.orders  5          3215            3290            75              consumer-seckill-group-3-23b23493-da26-4671-8347-4f846f597004 /192.168.107.1  consumer-seckill-group-3\nseckill-group   seckill.orders  1          3209            3291            82              consumer-seckill-group-3-23b23493-da26-4671-8347-4f846f597004 /192.168.107.1  consumer-seckill-group-3\n"
+  }
+}

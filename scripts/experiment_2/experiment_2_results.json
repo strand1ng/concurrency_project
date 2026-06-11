@@ -1,0 +1,5 @@
+{
+  "gc_sample_count": 25,
+  "sustained_qps": 786.7,
+  "sustained_p99_ms": 414.8
+}

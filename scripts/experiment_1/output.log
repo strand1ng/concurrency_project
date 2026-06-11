@@ -1,0 +1,40 @@
+======================================================================
+EXPERIMENT 1: Seckill Ordering Load Test
+  API: POST /voucher-order/seckill-kafka/{id}
+  Architecture: Redis Lua pre-check + Kafka async write
+======================================================================
+  Tokens loaded: 1002
+  Initial Redis stock: 1000
+
+  --- Concurrency Level: 100 ---
+    Waiting for Kafka consumer to drain...
+    QPS: 463.1, Success: 100, Errors: {}
+    Latency (ms): avg=139.2, p50=146.5, p95=174.2, p99=181.8
+    Consistency: Redis=900, DB_stock=900, DB_orders=100, Match=True
+
+  --- Concurrency Level: 200 ---
+    Waiting for Kafka consumer to drain...
+    QPS: 729.0, Success: 200, Errors: {}
+    Latency (ms): avg=58.2, p50=55.5, p95=85.5, p99=99.0
+    Consistency: Redis=800, DB_stock=800, DB_orders=200, Match=True
+
+  --- Concurrency Level: 400 ---
+    Waiting for Kafka consumer to drain...
+    QPS: 986.2, Success: 400, Errors: {}
+    Latency (ms): avg=24.9, p50=24.1, p95=37.5, p99=46.1
+    Consistency: Redis=600, DB_stock=800, DB_orders=200, Match=False
+
+  --- Concurrency Level: 1000 ---
+    Waiting for Kafka consumer to drain...
+    QPS: 556.7, Success: 1000, Errors: {}
+    Latency (ms): avg=122.4, p50=97.1, p95=311.3, p99=343.0
+    Consistency: Redis=0, DB_stock=754, DB_orders=250, Match=False
+
+  === Full Stock Drain Test (1000 orders) ===
+    Waiting 30s for Kafka to process all 1000 orders...
+    QPS: 850.7, Success: 1000
+    P99 Latency: 130.0 ms
+    Final: Redis=0, DB_stock=0, DB_orders=1000
+    Absolute consistency: True
+
+  Results saved to tests/data/experiment_1_results.json

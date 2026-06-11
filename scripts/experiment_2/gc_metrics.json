@@ -1,0 +1,41 @@
+{
+    "name": "jvm.gc.pause",
+    "description": "Time spent in GC pause",
+    "baseUnit": "seconds",
+    "measurements": [
+        {
+            "statistic": "COUNT",
+            "value": 1095.0
+        },
+        {
+            "statistic": "TOTAL_TIME",
+            "value": 11.043000000000001
+        },
+        {
+            "statistic": "MAX",
+            "value": 0.054
+        }
+    ],
+    "availableTags": [
+        {
+            "tag": "application",
+            "values": [
+                "SurLives"
+            ]
+        },
+        {
+            "tag": "cause",
+            "values": [
+                "G1 Evacuation Pause",
+                "G1 Humongous Allocation",
+                "Metadata GC Threshold"
+            ]
+        },
+        {
+            "tag": "action",
+            "values": [
+                "end of minor GC"
+            ]
+        }
+    ]
+}

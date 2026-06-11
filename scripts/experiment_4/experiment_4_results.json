@@ -1,0 +1,100 @@
+[
+  {
+    "order_id": "597298829817026221",
+    "cancel": {
+      "latency_ms": 21.84808300808072,
+      "data": {
+        "success": true,
+        "data": "订单已取消"
+      }
+    },
+    "pay": {
+      "latency_ms": 22.39145804196596,
+      "data": {
+        "success": true,
+        "data": "订单支付成功"
+      }
+    },
+    "final_status": "2"
+  },
+  {
+    "order_id": "597298829817026218",
+    "cancel": {
+      "latency_ms": 7.208332885056734,
+      "data": {
+        "success": true,
+        "data": "订单已取消"
+      }
+    },
+    "pay": {
+      "latency_ms": 7.993042003363371,
+      "data": {
+        "success": true,
+        "data": "订单支付成功"
+      }
+    },
+    "final_status": "2"
+  },
+  {
+    "order_id": "597298829817026217",
+    "cancel": {
+      "latency_ms": 9.225874673575163,
+      "data": {
+        "success": true,
+        "data": "订单已取消"
+      }
+    },
+    "pay": {
+      "latency_ms": 7.758915890008211,
+      "data": {
+        "success": true,
+        "data": "订单支付成功"
+      }
+    },
+    "final_status": "4"
+  },
+  {
+    "order_id": "597298829817026216",
+    "cancel": {
+      "latency_ms": 14.079459011554718,
+      "data": {
+        "success": true,
+        "data": "订单已取消"
+      }
+    },
+    "pay": {
+      "latency_ms": 15.454874839633703,
+      "data": {
+        "success": true,
+        "data": "订单支付成功"
+      }
+    },
+    "final_status": "2"
+  },
+  {
+    "order_id": "597298829817026215",
+    "cancel": {
+      "latency_ms": 29.032334219664335,
+      "data": {
+        "success": true,
+        "data": "订单已取消"
+      }
+    },
+    "pay": {
+      "latency_ms": 26.895208284258842,
+      "data": {
+        "success": true,
+        "data": "订单支付成功"
+      }
+    },
+    "final_status": "4"
+  },
+  {
+    "conflict_stress_test": {
+      "cancel_success": 4,
+      "cancel_fail": 46,
+      "pay_success": 46,
+      "pay_fail": 4
+    }
+  }
+]
